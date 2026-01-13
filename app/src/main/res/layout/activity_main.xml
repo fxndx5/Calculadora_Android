@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#1E1E1E"
+    tools:context=".MainActivity">
+
+    <!-- Pantalla de la calculadora -->
+    <EditText
+        android:id="@+id/etPantalla"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginBottom="20dp"
+        android:textSize="40sp"
+        android:gravity="end"
+        android:background="@drawable/border"
+        android:text="0"
+        android:textColor="#FFFFFF"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:cursorVisible="false"
+        android:padding="16dp" />
+
+    <!-- Fila 1: Botones de función superior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btnClear"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="C"
+            android:textSize="24sp"
+            android:backgroundTint="#FF6B6B"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarClear"  />
+
+        <Button
+            android:id="@+id/btnParentesis"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="( )"
+            android:textSize="24sp"
+            android:backgroundTint="#6C757D"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarParentesis" />
+
+        <Button
+            android:id="@+id/btnPorcentaje"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="%"
+            android:textSize="24sp"
+            android:backgroundTint="#6C757D"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarOperador" />
+
+        <Button
+            android:id="@+id/btnDividir"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:text="÷"
+            android:textSize="24sp"
+            android:backgroundTint="#FFA500"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarOperador" />
+    </LinearLayout>
+
+    <!-- Fila 2: Botones 7, 8, 9, × -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btn7"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="7"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btn8"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="8"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btn9"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="9"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btnMultiplicar"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:text="×"
+            android:textSize="24sp"
+            android:backgroundTint="#FFA500"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarOperador" />
+    </LinearLayout>
+
+    <!-- Fila 3: Botones 4, 5, 6, - -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btn4"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="4"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btn5"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="5"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btn6"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="6"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btnRestar"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:text="-"
+            android:textSize="24sp"
+            android:backgroundTint="#FFA500"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarOperador" />
+    </LinearLayout>
+
+    <!-- Fila 4: Botones 1, 2, 3, + -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btn1"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="1"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btn2"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="2"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btn3"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="3"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btnSumar"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:text="+"
+            android:textSize="24sp"
+            android:backgroundTint="#FFA500"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarOperador" />
+    </LinearLayout>
+
+    <!-- Fila 5: Botones 0, ., = -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn0"
+            android:layout_width="0dp"
+            android:layout_weight="2"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="0"
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarNumero" />
+
+        <Button
+            android:id="@+id/btnPunto"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:layout_marginEnd="8dp"
+            android:text="."
+            android:textSize="24sp"
+            android:backgroundTint="#495057"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarPunto" />
+
+        <Button
+            android:id="@+id/btnIgual"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="80dp"
+            android:text="="
+            android:textSize="24sp"
+            android:backgroundTint="#FFA500"
+            android:textColor="#FFFFFF"
+            android:onClick="presionarIgual" />
+    </LinearLayout>
+
+</LinearLayout>
